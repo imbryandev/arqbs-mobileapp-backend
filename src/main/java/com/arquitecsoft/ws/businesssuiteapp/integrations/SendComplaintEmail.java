@@ -67,16 +67,16 @@ public class SendComplaintEmail {
             // Se compone el correo, dando to, from, subject y el 
             // contenido. 
             MimeMessage message = new MimeMessage(session);
-            message.setFrom(new InternetAddress("jesdud15@gmail.com"));
+            message.setFrom(new InternetAddress("correo@gmail.com"));
             message.addRecipient(
                     Message.RecipientType.TO,
-                    new InternetAddress("jesusdp@arquitecsoft.com"));
+                    new InternetAddress("correo@arquitecsoft.com"));
             message.setSubject("Hola");
             message.setContent(multiParte);
 
             // Se envia el correo. 
             Transport t = session.getTransport("smtp");
-            t.connect("jesusdp@arquitecsoft.com", "cn4mpio4102");
+            t.connect("correo@arquitecsoft.com", "pass");
             t.sendMessage(message, message.getAllRecipients());
             t.close();
         } catch (Exception e) {
